@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>진짜 키보드 마우스 클릭 놀이</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@700;900&display=swap');
@@ -51,11 +54,12 @@
     display: flex;
     gap: 6px;
     flex-wrap: wrap;
+    align-items: center;
   }
 
   .stage-btn, .lang-mode-btn {
-    padding: 8px 14px;
-    font-size: 1.05rem;
+    padding: 8px 13px;
+    font-size: 1.02rem;
     border: none;
     border-radius: 15px;
     cursor: pointer;
@@ -81,19 +85,39 @@
 
   .score-board {
     display: flex;
-    gap: 12px;
+    gap: 10px;
     align-items: center;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     color: #37474F;
     background: #FFF8E1;
-    padding: 6px 16px;
+    padding: 6px 14px;
     border-radius: 16px;
     border: 3px solid #FFCA28;
   }
 
   .star-count {
     color: #F57C00;
-    font-size: 1.45rem;
+    font-size: 1.4rem;
+  }
+
+  .reset-btn {
+    padding: 6px 12px;
+    font-size: 0.98rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #FFECB3;
+    color: #E65100;
+    box-shadow: 0 2px 0 #FFB300;
+    transition: all 0.12s;
+  }
+
+  .reset-btn:hover {
+    background: #FFE082;
+  }
+
+  .reset-btn:active {
+    transform: translateY(2px);
   }
 
   /* 제시어 영역 */
@@ -221,7 +245,6 @@
     box-shadow: 0 1px 0 #90A4AE;
   }
 
-  /* 실제 키캡처럼 좌상단 영어, 우하단 한글 배치 */
   .cap-en {
     position: absolute;
     top: 5px;
@@ -256,7 +279,6 @@
     transition: all 0.15s;
   }
 
-  /* 현재 활성 언어에 따라 해당 글자를 크게 강조 */
   .keyboard-chassis.mode-ko .cap-ko {
     font-size: 1.65rem;
     bottom: 3px;
@@ -279,7 +301,6 @@
     opacity: 0.45;
   }
 
-  /* Shift 눌렸을 때 쌍자음 강조 */
   .keyboard-chassis.mode-ko.shift-active .key.has-shift {
     background: #F3E5F5;
     border-color: #BA68C8;
@@ -295,12 +316,10 @@
     opacity: 0.45;
   }
 
-  /* 은은한 키캡 배경 구분 (실물 느낌 유지하면서 시인성 보조) */
   .key.consonant { background: #F7FCFF; }
   .key.vowel { background: #FFF8FA; }
   .key.num-key { background: #FAFAFA; font-size: 1.35rem; color: #546E7A; }
 
-  /* 특수 기능키 크기 (실제 키보드 비율 반영) */
   .key.fn-key {
     background: #ECEFF1;
     color: #455A64;
@@ -335,7 +354,6 @@
     font-size: 1.2rem;
   }
 
-  /* 실제 위치: 스페이스바 바로 오른쪽 한/영 키 */
   .key.hangul-eng-key {
     width: 115px;
     background: #FFF8E1;
@@ -353,7 +371,6 @@
     box-shadow: 0 5px 0 #1B5E20;
   }
 
-  /* 반짝 힌트 애니메이션 */
   @keyframes pulseHint {
     0% { background-color: #FFF59D; transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 213, 79, 0.9); }
     50% { background-color: #FFEE58; transform: scale(1.06); box-shadow: 0 0 16px 6px rgba(255, 193, 7, 0.95); }
@@ -366,7 +383,6 @@
     z-index: 5;
   }
 
-  /* 오답 흔들림 */
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
     25% { transform: translateX(-7px); }
@@ -374,7 +390,6 @@
   }
   .shake { animation: shake 0.3s ease-in-out; }
 
-  /* 칭찬 팝업 */
   .feedback-overlay {
     position: absolute;
     top: 46%;
@@ -422,6 +437,7 @@
       <span>별: <strong class="star-count" id="scoreDisplay">0</strong>개 ⭐</span>
       <span>|</span>
       <span>연속: <strong id="comboDisplay">0</strong></span>
+      <button class="reset-btn" onclick="resetGame()" title="별 점수를 0으로 초기화합니다">🔄 처음부터</button>
     </div>
   </div>
 
@@ -432,17 +448,11 @@
     <div class="word-jamo-list" id="jamoList" style="display:none;"></div>
   </div>
 
-  <!-- 실제 표준 106키 배열 기반 키보드 -->
   <div class="keyboard-chassis mode-ko" id="keyboard">
-    <!-- 1줄: 숫자줄 -->
     <div class="key-row" id="row0"></div>
-    <!-- 2줄: Tab + ㅂ~ㅔ -->
     <div class="key-row" id="row1"></div>
-    <!-- 3줄: CapsLock + ㅁ~ㅣ + Enter -->
     <div class="key-row" id="row2"></div>
-    <!-- 4줄: Shift + ㅋ~ㅡ + Shift -->
     <div class="key-row" id="row3"></div>
-    <!-- 5줄: Ctrl, Win, Alt, Space, 한/영, Alt, Ctrl -->
     <div class="key-row" id="row4"></div>
   </div>
 
@@ -580,7 +590,6 @@
   }
 
   function initKeyboard() {
-    // 1줄: 숫자 + Backspace
     const r0 = document.getElementById('row0');
     r0.innerHTML = '';
     numKeys.forEach(n => {
@@ -594,20 +603,17 @@
     });
     r0.appendChild(createDecorKey('← 지우기<br><span style="font-size:0.8rem;">Backspace</span>', 'backspace-key'));
 
-    // 2줄: Tab + ㅂ~ㅔ
     const r1 = document.getElementById('row1');
     r1.innerHTML = '';
     r1.appendChild(createDecorKey('Tab', 'tab-key'));
     row1Keys.forEach(k => r1.appendChild(createLetterKey(k)));
 
-    // 3줄: CapsLock + ㅁ~ㅣ + Enter
     const r2 = document.getElementById('row2');
     r2.innerHTML = '';
     r2.appendChild(createDecorKey('Caps<br>Lock', 'caps-key'));
     row2Keys.forEach(k => r2.appendChild(createLetterKey(k)));
     r2.appendChild(createDecorKey('↵ 엔터<br><span style="font-size:0.8rem;">Enter</span>', 'enter-key'));
 
-    // 4줄: Left Shift + ㅋ~ㅡ + Right Shift
     const r3 = document.getElementById('row3');
     r3.innerHTML = '';
     const leftShift = document.createElement('button');
@@ -626,7 +632,6 @@
     rightShift.onclick = toggleShift;
     r3.appendChild(rightShift);
 
-    // 5줄: Ctrl, Win, Alt, Space, 한/영, Alt, Ctrl
     const r4 = document.getElementById('row4');
     r4.innerHTML = '';
     r4.appendChild(createDecorKey('Ctrl', 'bottom-fn'));
@@ -652,6 +657,20 @@
     r4.appendChild(createDecorKey('Ctrl', 'bottom-fn'));
 
     updateKeyboardVisuals();
+  }
+
+  // 페이지 열릴 때 및 처음부터 버튼 클릭 시 점수 0으로 강제 초기화
+  function resetGame() {
+    try {
+      localStorage.clear();
+      sessionStorage.clear();
+    } catch (e) {}
+    score = 0;
+    combo = 0;
+    isShiftOn = false;
+    scoreDisplayEl.textContent = '0';
+    comboDisplayEl.textContent = '0';
+    nextQuestion();
   }
 
   function updateKeyboardVisuals() {
@@ -862,7 +881,12 @@
     }, 600);
   }
 
-  // 실제 물리 키보드 입력도 동시에 반응하도록 연결
+  // 뒤로가기/캐시 복구(bfcache)로 열릴 때도 무조건 별 0으로 초기화
+  window.addEventListener('pageshow', () => {
+    initKeyboard();
+    resetGame();
+  });
+
   document.addEventListener('keydown', (e) => {
     const code = e.code;
     if (code === 'ShiftLeft' || code === 'ShiftRight') {
@@ -888,7 +912,7 @@
   });
 
   initKeyboard();
-  nextQuestion();
+  resetGame();
 </script>
 </body>
 </html>
