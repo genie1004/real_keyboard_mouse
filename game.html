@@ -29,12 +29,12 @@
   }
 
   .container {
-    width: 97%;
-    max-width: 1160px;
+    width: 98%;
+    max-width: 1220px;
     background: #FFFFFF;
     border-radius: 28px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-    padding: 14px 22px 20px;
+    padding: 12px 20px 18px;
     text-align: center;
     border: 6px solid #42A5F5;
     position: relative;
@@ -45,23 +45,23 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
 
   .menu-group {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
     align-items: center;
   }
 
   .stage-btn, .lang-mode-btn {
-    padding: 8px 13px;
-    font-size: 1.02rem;
+    padding: 7px 11px;
+    font-size: 0.98rem;
     border: none;
-    border-radius: 15px;
+    border-radius: 14px;
     cursor: pointer;
     background: #ECEFF1;
     color: #546E7A;
@@ -89,28 +89,33 @@
     transform: translateY(-2px);
   }
 
+  .lang-mode-btn.sym-btn.active {
+    background: #8E24AA;
+    box-shadow: 0 3px 0 #4A148C;
+  }
+
   .score-board {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     align-items: center;
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: #37474F;
     background: #FFF8E1;
-    padding: 6px 14px;
-    border-radius: 16px;
+    padding: 5px 12px;
+    border-radius: 15px;
     border: 3px solid #FFCA28;
   }
 
   .star-count {
     color: #F57C00;
-    font-size: 1.4rem;
+    font-size: 1.35rem;
   }
 
   .reset-btn {
-    padding: 6px 12px;
-    font-size: 0.98rem;
+    padding: 5px 10px;
+    font-size: 0.95rem;
     border: none;
-    border-radius: 12px;
+    border-radius: 11px;
     cursor: pointer;
     background: #FFECB3;
     color: #E65100;
@@ -318,9 +323,9 @@
     background: #F1F8E9;
     border: 4px dashed #8BC34A;
     border-radius: 20px;
-    padding: 12px 18px;
-    margin-bottom: 12px;
-    min-height: 122px;
+    padding: 10px 18px;
+    margin-bottom: 10px;
+    min-height: 116px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -330,26 +335,26 @@
 
   .lang-badge {
     position: absolute;
-    top: 12px;
-    left: 16px;
-    padding: 7px 15px;
-    border-radius: 14px;
-    font-size: 1.15rem;
+    top: 10px;
+    left: 14px;
+    padding: 6px 14px;
+    border-radius: 13px;
+    font-size: 1.1rem;
     color: white;
     background: #0288D1;
     box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
   }
 
   .lang-badge.en { background: #43A047; }
+  .lang-badge.sym { background: #8E24AA; }
 
-  /* 단계 진행도 배지 (시인성 강화) */
   .stage-progress-badge {
     position: absolute;
     top: 10px;
-    right: 16px;
-    padding: 8px 18px;
-    border-radius: 16px;
-    font-size: 1.35rem;
+    right: 14px;
+    padding: 7px 16px;
+    border-radius: 15px;
+    font-size: 1.3rem;
     color: #BF360C;
     background: #FFF3E0;
     border: 3px solid #FFA726;
@@ -358,18 +363,18 @@
   }
 
   .stage-progress-badge strong {
-    font-size: 1.65rem;
+    font-size: 1.6rem;
     color: #E65100;
   }
 
   .guide-text {
-    font-size: 1.28rem;
+    font-size: 1.25rem;
     color: #558B2F;
     margin-bottom: 4px;
   }
 
   .target-display {
-    font-size: 3.6rem;
+    font-size: 3.4rem;
     color: #2E7D32;
     line-height: 1.1;
     letter-spacing: 3px;
@@ -385,13 +390,13 @@
   }
 
   .jamo-badge {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.55rem;
+    font-size: 1.5rem;
     background: #E0E0E0;
     color: #757575;
     border: 3px solid #BDBDBD;
@@ -402,26 +407,26 @@
 
   .keyboard-chassis {
     background: #CFD8DC;
-    padding: 14px 16px 18px;
+    padding: 12px 14px 16px;
     border-radius: 22px;
     border: 4px solid #90A4AE;
     box-shadow: inset 0 -6px 0 #B0BEC5;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
   .key-row {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
   }
 
   .key {
-    height: 64px;
-    min-width: 68px;
-    border-radius: 12px;
+    height: 62px;
+    min-width: 64px;
+    border-radius: 11px;
     border: 2px solid #B0BEC5;
     background: #FFFFFF;
     color: #263238;
@@ -437,33 +442,73 @@
 
   .key:active, .key.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #90A4AE; }
 
-  .cap-en { position: absolute; top: 5px; left: 9px; font-size: 1.25rem; font-weight: 900; color: #455A64; transition: all 0.15s; }
-  .cap-ko { position: absolute; bottom: 4px; right: 9px; font-size: 1.35rem; font-weight: 900; color: #0277BD; transition: all 0.15s; }
+  /* 문자 키캡 내부 글자 배치 */
+  .cap-en { position: absolute; top: 5px; left: 8px; font-size: 1.2rem; font-weight: 900; color: #455A64; transition: all 0.15s; }
+  .cap-ko { position: absolute; bottom: 4px; right: 8px; font-size: 1.3rem; font-weight: 900; color: #0277BD; transition: all 0.15s; }
   .cap-ko.vowel-txt { color: #C2185B; }
-  .cap-shift-ko { position: absolute; top: 5px; right: 9px; font-size: 0.95rem; font-weight: 900; color: #7B1FA2; transition: all 0.15s; }
+  .cap-shift-ko { position: absolute; top: 5px; right: 8px; font-size: 0.92rem; font-weight: 900; color: #7B1FA2; transition: all 0.15s; }
 
-  .keyboard-chassis.mode-ko .cap-ko { font-size: 1.65rem; bottom: 3px; right: 8px; }
-  .keyboard-chassis.mode-ko .cap-en { font-size: 0.95rem; opacity: 0.55; }
-  .keyboard-chassis.mode-en .cap-en { font-size: 1.65rem; top: 4px; left: 9px; color: #2E7D32; }
-  .keyboard-chassis.mode-en .cap-ko, .keyboard-chassis.mode-en .cap-shift-ko { font-size: 0.9rem; opacity: 0.45; }
+  /* 숫자·기호 키캡 내부 배치 */
+  .key.num-sym-key {
+    background: #FAFAFA;
+    min-width: 62px;
+  }
+  .cap-sym-top {
+    position: absolute;
+    top: 4px;
+    left: 9px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: #7B1FA2;
+    transition: all 0.15s;
+  }
+  .cap-num-bot {
+    position: absolute;
+    bottom: 4px;
+    right: 9px;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #37474F;
+    transition: all 0.15s;
+  }
+
+  /* Shift 활성화 시 숫자 줄 윗기호 강조 */
+  .keyboard-chassis.shift-active .key.num-sym-key {
+    background: #F3E5F5;
+    border-color: #BA68C8;
+  }
+  .keyboard-chassis.shift-active .cap-sym-top {
+    font-size: 1.55rem;
+    top: 3px;
+    left: 8px;
+    color: #6A1B9A;
+  }
+  .keyboard-chassis.shift-active .cap-num-bot {
+    font-size: 0.95rem;
+    opacity: 0.45;
+  }
+
+  .keyboard-chassis.mode-ko .cap-ko { font-size: 1.6rem; bottom: 3px; right: 7px; }
+  .keyboard-chassis.mode-ko .cap-en { font-size: 0.92rem; opacity: 0.55; }
+  .keyboard-chassis.mode-en .cap-en { font-size: 1.6rem; top: 4px; left: 8px; color: #2E7D32; }
+  .keyboard-chassis.mode-en .cap-ko, .keyboard-chassis.mode-en .cap-shift-ko { font-size: 0.88rem; opacity: 0.45; }
 
   .keyboard-chassis.mode-ko.shift-active .key.has-shift { background: #F3E5F5; border-color: #BA68C8; }
-  .keyboard-chassis.mode-ko.shift-active .cap-shift-ko { font-size: 1.65rem; top: 3px; right: 8px; color: #6A1B9A; }
-  .keyboard-chassis.mode-ko.shift-active .cap-ko { font-size: 0.95rem; opacity: 0.45; }
+  .keyboard-chassis.mode-ko.shift-active .cap-shift-ko { font-size: 1.6rem; top: 3px; right: 7px; color: #6A1B9A; }
+  .keyboard-chassis.mode-ko.shift-active .cap-ko { font-size: 0.92rem; opacity: 0.45; }
 
   .key.consonant { background: #F7FCFF; }
   .key.vowel { background: #FFF8FA; }
-  .key.num-key { background: #FAFAFA; font-size: 1.35rem; color: #546E7A; }
-  .key.fn-key { background: #ECEFF1; color: #455A64; font-size: 1.1rem; line-height: 1.15; }
-  .key.backspace-key { width: 125px; }
-  .key.tab-key { width: 95px; color: #90A4AE; cursor: default; }
-  .key.caps-key { width: 112px; color: #90A4AE; cursor: default; }
-  .key.enter-key { width: 120px; background: #E8F5E9; color: #2E7D32; }
-  .key.shift-key { width: 148px; background: #EDE7F6; color: #5E35B1; border-color: #B39DDB; box-shadow: 0 5px 0 #9575CD; }
+  .key.fn-key { background: #ECEFF1; color: #455A64; font-size: 1.05rem; line-height: 1.15; }
+  .key.backspace-key { width: 112px; }
+  .key.tab-key { width: 88px; color: #90A4AE; cursor: default; }
+  .key.caps-key { width: 104px; color: #90A4AE; cursor: default; }
+  .key.enter-key { width: 112px; background: #E8F5E9; color: #2E7D32; }
+  .key.shift-key { width: 138px; background: #EDE7F6; color: #5E35B1; border-color: #B39DDB; box-shadow: 0 5px 0 #9575CD; }
   .key.shift-key.active { background: #7E57C2; color: #FFFFFF; transform: translateY(3px); box-shadow: 0 2px 0 #4527A0; }
-  .key.bottom-fn { width: 82px; color: #90A4AE; font-size: 1rem; cursor: default; }
-  .key.space-key { width: 390px; background: #F5F5F5; color: #607D8B; font-size: 1.2rem; }
-  .key.hangul-eng-key { width: 115px; background: #FFF8E1; color: #E65100; border-color: #FFB300; box-shadow: 0 5px 0 #FFA000; font-size: 1.25rem; font-weight: 900; }
+  .key.bottom-fn { width: 78px; color: #90A4AE; font-size: 0.98rem; cursor: default; }
+  .key.space-key { width: 370px; background: #F5F5F5; color: #607D8B; font-size: 1.15rem; }
+  .key.hangul-eng-key { width: 108px; background: #FFF8E1; color: #E65100; border-color: #FFB300; box-shadow: 0 5px 0 #FFA000; font-size: 1.2rem; font-weight: 900; }
   .key.hangul-eng-key.eng-mode { background: #2E7D32; color: #FFFFFF; border-color: #1B5E20; box-shadow: 0 5px 0 #1B5E20; }
 
   @keyframes pulseHint {
@@ -499,11 +544,11 @@
   .feedback-overlay.show { transform: translate(-50%, -50%) scale(1); }
 
   .legend {
-    margin-top: 10px;
+    margin-top: 8px;
     display: flex;
     justify-content: center;
-    gap: 18px;
-    font-size: 1rem;
+    gap: 16px;
+    font-size: 0.98rem;
     color: #546E7A;
     flex-wrap: wrap;
   }
@@ -522,7 +567,8 @@
     <div class="menu-group" id="langMenuGroup" style="display:none;">
       <button class="lang-mode-btn active" onclick="setLangMode('KO')">한글만</button>
       <button class="lang-mode-btn" onclick="setLangMode('EN')">영어만</button>
-      <button class="lang-mode-btn" onclick="setLangMode('MIX')">한·영 섞어서</button>
+      <button class="lang-mode-btn sym-btn" onclick="setLangMode('SYM')">숫자·기호 (~!@)</button>
+      <button class="lang-mode-btn" onclick="setLangMode('MIX')">모두 섞어서</button>
     </div>
     <div class="score-board">
       <span>별: <strong class="star-count" id="scoreDisplay">0</strong>개 ⭐</span>
@@ -588,9 +634,9 @@
     </div>
 
     <div class="legend">
-      <span>💡 문제 20개를 맞힐 때마다 자동으로 다음 단계로 올라가요!</span>
+      <span>💡 맨 윗줄에는 물결(~), 숫자(1~0), 느낌표(!), 골뱅이(@)가 있어요!</span>
       <span>|</span>
-      <span>스페이스바 바로 오른쪽에 <strong>[한/영]</strong> 키가 있어요!</span>
+      <span>윗줄 기호(~, !, @)나 쌍자음은 <strong>[Shift]</strong>를 먼저 눌러요!</span>
     </div>
   </div>
 
@@ -761,8 +807,23 @@
     });
   }
 
-  /* ================= 1~3단계: 키보드 연습 로직 ================= */
-  const numKeys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+  /* ================= 1~3단계: 키보드 데이터 (물결·숫자·특수기호 포함) ================= */
+  const row0Keys = [
+    { normal: '`', shift: '~', code: 'Backquote' },
+    { normal: '1', shift: '!', code: 'Digit1' },
+    { normal: '2', shift: '@', code: 'Digit2' },
+    { normal: '3', shift: '#', code: 'Digit3' },
+    { normal: '4', shift: '$', code: 'Digit4' },
+    { normal: '5', shift: '%', code: 'Digit5' },
+    { normal: '6', shift: '^', code: 'Digit6' },
+    { normal: '7', shift: '&', code: 'Digit7' },
+    { normal: '8', shift: '*', code: 'Digit8' },
+    { normal: '9', shift: '(', code: 'Digit9' },
+    { normal: '0', shift: ')', code: 'Digit0' },
+    { normal: '-', shift: '_', code: 'Minus' },
+    { normal: '=', shift: '+', code: 'Equal' }
+  ];
+
   const row1Keys = [
     { ko: 'ㅂ', shiftKo: 'ㅃ', en: 'Q', type: 'consonant' },
     { ko: 'ㅈ', shiftKo: 'ㅉ', en: 'W', type: 'consonant' },
@@ -798,8 +859,13 @@
 
   const allLetterKeys = [...row1Keys, ...row2Keys, ...row3Keys];
   const doubleConsonants = ['ㄲ', 'ㄸ', 'ㅃ', 'ㅆ', 'ㅉ'];
+  const shiftSymbols = row0Keys.map(k => k.shift); // ~ ! @ # $ % ^ & * ( ) _ +
+  const allShiftNeeded = [...doubleConsonants, ...shiftSymbols];
+
   const koQuestionPool = [...allLetterKeys.map(k => k.ko), ...doubleConsonants, ...doubleConsonants];
   const enQuestionPool = allLetterKeys.map(k => k.en);
+  // 1학년이 자주 쓰는 숫자(1~0) + 핵심 기호(~, !, @, #, $, %, ^, &, *, (, ))
+  const symQuestionPool = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '~', '!', '@', '#', '$', '%', '&', '*', '(', ')'];
 
   const koWords = [
     { word: '토끼', emoji: '🐰', chars: ['ㅌ', 'ㅗ', 'ㄲ', 'ㅣ'] },
@@ -809,7 +875,17 @@
     { word: '사과', emoji: '🍎', chars: ['ㅅ', 'ㅏ', 'ㄱ', 'ㅗ', 'ㅏ'] },
     { word: '우유', emoji: '🥛', chars: ['ㅇ', 'ㅜ', 'ㅇ', 'ㅠ'] },
     { word: '나비', emoji: '🦋', chars: ['ㄴ', 'ㅏ', 'ㅂ', 'ㅣ'] },
-    { word: '학교', emoji: '🏫', chars: ['ㅎ', 'ㅏ', 'ㄱ', 'ㄱ', 'ㅛ'] }
+    { word: '학교', emoji: '🏫', chars: ['ㅎ', 'ㅏ', 'ㄱ', 'ㄱ', 'ㅛ'] },
+    { word: '고양이', emoji: '🐱', chars: ['ㄱ', 'ㅗ', 'ㅇ', 'ㅑ', 'ㅇ', 'ㅇ', 'ㅣ'] },
+    { word: '강아지', emoji: '🐶', chars: ['ㄱ', 'ㅏ', 'ㅇ', 'ㅇ', 'ㅏ', 'ㅈ', 'ㅣ'] },
+    { word: '바나나', emoji: '🍌', chars: ['ㅂ', 'ㅏ', 'ㄴ', 'ㅏ', 'ㄴ', 'ㅏ'] },
+    { word: '수박', emoji: '🍉', chars: ['ㅅ', 'ㅜ', 'ㅂ', 'ㅏ', 'ㄱ'] },
+    { word: '기차', emoji: '🚂', chars: ['ㄱ', 'ㅣ', 'ㅊ', 'ㅏ'] },
+    { word: '무지개', emoji: '🌈', chars: ['ㅁ', 'ㅜ', 'ㅈ', 'ㅣ', 'ㄱ', 'ㅐ'] },
+    { word: '거북이', emoji: '🐢', chars: ['ㄱ', 'ㅓ', 'ㅂ', 'ㅜ', 'ㄱ', 'ㅇ', 'ㅣ'] },
+    { word: '뽀뽀', emoji: '😘', chars: ['ㅃ', 'ㅗ', 'ㅃ', 'ㅗ'] },
+    { word: '도토리', emoji: '🌰', chars: ['ㄷ', 'ㅗ', 'ㅌ', 'ㅗ', 'ㄹ', 'ㅣ'] },
+    { word: '자동차', emoji: '🚗', chars: ['ㅈ', 'ㅏ', 'ㄷ', 'ㅗ', 'ㅇ', 'ㅊ', 'ㅏ'] }
   ];
 
   const enWords = [
@@ -823,9 +899,18 @@
     { word: 'FISH', emoji: '🐟', chars: ['F', 'I', 'S', 'H'] }
   ];
 
-  let langMode = 'KO';
+  const symWords = [
+    { word: '안녕!', emoji: '👋', chars: ['ㅇ', 'ㅏ', 'ㄴ', 'ㄴ', 'ㅕ', 'ㅇ', '!'] },
+    { word: '최고~', emoji: '👍', chars: ['ㅊ', 'ㅚ', 'ㄱ', 'ㅗ', '~'] },
+    { word: '100점!', emoji: '💯', chars: ['1', '0', '0', 'ㅈ', 'ㅓ', 'ㅁ', '!'] },
+    { word: '1학년', emoji: '🎒', chars: ['1', 'ㅎ', 'ㅏ', 'ㄱ', 'ㄴ', 'ㅕ', 'ㄴ'] },
+    { word: '사랑해~', emoji: '❤️', chars: ['ㅅ', 'ㅏ', 'ㄹ', 'ㅏ', 'ㅇ', 'ㅎ', 'ㅐ', '~'] },
+    { word: '2026!', emoji: '🎉', chars: ['2', '0', '2', '6', '!'] }
+  ];
+
+  let langMode = 'KO'; // 'KO', 'EN', 'SYM', 'MIX'
   let keyboardLang = 'KO';
-  let targetLang = 'KO';
+  let targetLang = 'KO'; // 'KO', 'EN', 'SYM'
   let targetChar = '';
   let currentWordObj = null;
   let currentJamoIndex = 0;
@@ -836,6 +921,25 @@
   const guideTextEl = document.getElementById('guideText');
   const jamoListEl = document.getElementById('jamoList');
   const langBadgeEl = document.getElementById('langBadge');
+
+  function createNumSymKey(item) {
+    const btn = document.createElement('button');
+    btn.className = 'key num-sym-key';
+    btn.dataset.normal = item.normal;
+    btn.dataset.shift = item.shift;
+    btn.dataset.code = item.code;
+
+    btn.innerHTML = `
+      <span class="cap-sym-top">${item.shift}</span>
+      <span class="cap-num-bot">${item.normal}</span>
+    `;
+
+    btn.onclick = () => {
+      const clickedChar = isShiftOn ? item.shift : item.normal;
+      handleKeyClick(clickedChar, btn, true);
+    };
+    return btn;
+  }
 
   function createLetterKey(item) {
     const btn = document.createElement('button');
@@ -857,7 +961,7 @@
       const clickedChar = (keyboardLang === 'EN')
         ? item.en
         : ((isShiftOn && item.shiftKo) ? item.shiftKo : item.ko);
-      handleKeyClick(clickedChar, btn);
+      handleKeyClick(clickedChar, btn, false);
     };
     return btn;
   }
@@ -867,7 +971,7 @@
     btn.className = `key fn-key ${className}`;
     btn.innerHTML = label;
     btn.onclick = () => {
-      guideTextEl.textContent = '이 키는 기능 버튼이에요! 글자 칸에서 문제를 찾아 눌러보세요.';
+      guideTextEl.textContent = '이 키는 기능 버튼이에요! 반짝이는 숫자나 글자를 찾아 눌러보세요.';
     };
     return btn;
   }
@@ -875,16 +979,8 @@
   function initKeyboard() {
     const r0 = document.getElementById('row0');
     r0.innerHTML = '';
-    numKeys.forEach(n => {
-      const btn = document.createElement('button');
-      btn.className = 'key num-key';
-      btn.textContent = n;
-      btn.onclick = () => {
-        guideTextEl.textContent = `숫자 '${n}'이에요! 아래쪽 글자 칸에서 '${targetChar}'을 찾아보세요.`;
-      };
-      r0.appendChild(btn);
-    });
-    r0.appendChild(createDecorKey('← 지우기<br><span style="font-size:0.8rem;">Backspace</span>', 'backspace-key'));
+    row0Keys.forEach(item => r0.appendChild(createNumSymKey(item)));
+    r0.appendChild(createDecorKey('← 지우기<br><span style="font-size:0.78rem;">Backspace</span>', 'backspace-key'));
 
     const r1 = document.getElementById('row1');
     r1.innerHTML = '';
@@ -895,14 +991,14 @@
     r2.innerHTML = '';
     r2.appendChild(createDecorKey('Caps<br>Lock', 'caps-key'));
     row2Keys.forEach(k => r2.appendChild(createLetterKey(k)));
-    r2.appendChild(createDecorKey('↵ 엔터<br><span style="font-size:0.8rem;">Enter</span>', 'enter-key'));
+    r2.appendChild(createDecorKey('↵ 엔터<br><span style="font-size:0.78rem;">Enter</span>', 'enter-key'));
 
     const r3 = document.getElementById('row3');
     r3.innerHTML = '';
     const leftShift = document.createElement('button');
     leftShift.className = 'key fn-key shift-key';
     leftShift.id = 'shiftLeftBtn';
-    leftShift.innerHTML = '⬆️ Shift<br><span style="font-size:0.85rem;">(쌍자음)</span>';
+    leftShift.innerHTML = '⬆️ Shift<br><span style="font-size:0.82rem;">(윗기호·쌍자음)</span>';
     leftShift.onclick = toggleShift;
     r3.appendChild(leftShift);
 
@@ -911,7 +1007,7 @@
     const rightShift = document.createElement('button');
     rightShift.className = 'key fn-key shift-key';
     rightShift.id = 'shiftRightBtn';
-    rightShift.innerHTML = '⬆️ Shift<br><span style="font-size:0.85rem;">(쌍자음)</span>';
+    rightShift.innerHTML = '⬆️ Shift<br><span style="font-size:0.82rem;">(윗기호·쌍자음)</span>';
     rightShift.onclick = toggleShift;
     r3.appendChild(rightShift);
 
@@ -980,28 +1076,29 @@
   function updateKeyboardVisuals() {
     keyboardEl.classList.toggle('mode-ko', keyboardLang === 'KO');
     keyboardEl.classList.toggle('mode-en', keyboardLang === 'EN');
-    keyboardEl.classList.toggle('shift-active', keyboardLang === 'KO' && isShiftOn);
+    keyboardEl.classList.toggle('shift-active', isShiftOn);
 
     ['shiftLeftBtn', 'shiftRightBtn'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.classList.toggle('active', keyboardLang === 'KO' && isShiftOn);
+      if (el) el.classList.toggle('active', isShiftOn);
     });
 
     const heBtn = document.getElementById('hangulEngBtn');
     if (heBtn) heBtn.classList.toggle('eng-mode', keyboardLang === 'EN');
 
-    langBadgeEl.textContent = keyboardLang === 'KO' ? '현재 입력 상태: 한글 🇰🇷' : '현재 입력 상태: 영어 🇺🇸';
-    langBadgeEl.classList.toggle('en', keyboardLang === 'EN');
+    if (targetLang === 'SYM') {
+      langBadgeEl.textContent = '현재 문제: 숫자·기호 🔢';
+      langBadgeEl.className = 'lang-badge sym';
+    } else {
+      langBadgeEl.textContent = keyboardLang === 'KO' ? '현재 입력 상태: 한글 🇰🇷' : '현재 입력 상태: 영어 🇺🇸';
+      langBadgeEl.className = keyboardLang === 'KO' ? 'lang-badge' : 'lang-badge en';
+    }
 
     updateGuideMessage();
     updateHints();
   }
 
   function toggleShift() {
-    if (keyboardLang === 'EN') {
-      guideTextEl.textContent = '영어 상태에서는 Shift가 필요 없어요! 초록색 영어 글자를 바로 눌러보세요.';
-      return;
-    }
     isShiftOn = !isShiftOn;
     updateKeyboardVisuals();
   }
@@ -1014,11 +1111,11 @@
 
   function setLangMode(mode) {
     langMode = mode;
-    const modes = ['KO', 'EN', 'MIX'];
+    const modes = ['KO', 'EN', 'SYM', 'MIX'];
     document.querySelectorAll('.lang-mode-btn').forEach((btn, idx) => {
       btn.classList.toggle('active', modes[idx] === mode);
     });
-    if (mode === 'KO') keyboardLang = 'KO';
+    if (mode === 'KO' || mode === 'SYM') keyboardLang = 'KO';
     if (mode === 'EN') keyboardLang = 'EN';
     nextQuestion();
   }
@@ -1028,11 +1125,18 @@
 
     if (langMode === 'KO') targetLang = 'KO';
     else if (langMode === 'EN') targetLang = 'EN';
-    else targetLang = Math.random() < 0.5 ? 'KO' : 'EN';
+    else if (langMode === 'SYM') targetLang = 'SYM';
+    else {
+      const r = Math.random();
+      targetLang = r < 0.4 ? 'KO' : (r < 0.7 ? 'EN' : 'SYM');
+    }
 
     if (currentStage === 1 || currentStage === 2) {
       jamoListEl.style.display = 'none';
-      const pool = targetLang === 'KO' ? koQuestionPool : enQuestionPool;
+      const pool = targetLang === 'KO'
+        ? koQuestionPool
+        : (targetLang === 'EN' ? enQuestionPool : symQuestionPool);
+
       let nextChar;
       do {
         nextChar = pool[Math.floor(Math.random() * pool.length)];
@@ -1042,7 +1146,10 @@
       targetDisplayEl.textContent = targetChar;
     } else if (currentStage === 3) {
       jamoListEl.style.display = 'flex';
-      const wordPool = targetLang === 'KO' ? koWords : enWords;
+      const wordPool = targetLang === 'KO'
+        ? koWords
+        : (targetLang === 'EN' ? enWords : symWords);
+
       currentWordObj = wordPool[Math.floor(Math.random() * wordPool.length)];
       currentJamoIndex = 0;
       targetChar = currentWordObj.chars[0];
@@ -1053,29 +1160,39 @@
     updateKeyboardVisuals();
   }
 
+  function getCharLang(ch) {
+    if (/[A-Z]/.test(ch)) return 'EN';
+    if (/[ㄱ-ㅎㅏ-ㅣ]/.test(ch)) return 'KO';
+    return 'SYM';
+  }
+
   function updateGuideMessage() {
-    if (keyboardLang !== targetLang) {
-      const neededName = targetLang === 'KO' ? '한글' : '영어';
+    const neededLang = getCharLang(targetChar);
+
+    if ((neededLang === 'KO' || neededLang === 'EN') && keyboardLang !== neededLang) {
+      const neededName = neededLang === 'KO' ? '한글' : '영어';
       guideTextEl.textContent = `지금은 ${neededName} 문제예요! 스페이스바 오른쪽 [한/영] 키를 먼저 눌러주세요!`;
       guideTextEl.style.color = '#D84315';
       return;
     }
 
     guideTextEl.style.color = '#558B2F';
-    const isDouble = targetLang === 'KO' && doubleConsonants.includes(targetChar);
+    const needsShift = allShiftNeeded.includes(targetChar);
 
     if (currentStage === 1) {
-      guideTextEl.textContent = (isDouble && !isShiftOn)
-        ? `쌍자음 '${targetChar}'을 누르려면 먼저 반짝이는 [Shift] 키를 누르세요!`
-        : '반짝이는 키보드 칸을 마우스로 콕! 눌러보세요';
+      if (needsShift && !isShiftOn) {
+        guideTextEl.textContent = `윗기호·쌍자음 '${targetChar}'을 누르려면 먼저 반짝이는 [Shift] 키를 누르세요!`;
+      } else {
+        guideTextEl.textContent = '반짝이는 키보드 칸을 마우스로 콕! 눌러보세요';
+      }
     } else if (currentStage === 2) {
-      guideTextEl.textContent = isDouble
-        ? `쌍자음 '${targetChar}'! 양옆의 [Shift] 키를 먼저 누른 뒤 찾아보세요!`
-        : '힌트 없이 실제 키보드 자리에서 글자를 찾아 눌러보세요!';
+      guideTextEl.textContent = needsShift
+        ? `'${targetChar}'은 위에 있어요! 양옆의 [Shift] 키를 먼저 누른 뒤 찾아보세요!`
+        : '힌트 없이 실제 키보드 자리에서 숫자나 글자를 찾아 눌러보세요!';
     } else {
-      guideTextEl.textContent = isDouble
-        ? `노란색 '${targetChar}'은 쌍자음이에요! [Shift] 키를 누르고 찾아보세요!`
-        : '노란색 글자 순서대로 키보드를 눌러 낱말을 완성해요!';
+      guideTextEl.textContent = needsShift
+        ? `노란색 '${targetChar}'은 [Shift] 키를 먼저 누르고 찾아보세요!`
+        : '노란색 글자 순서대로 키보드를 눌러 완성해요!';
     }
   }
 
@@ -1099,13 +1216,29 @@
     clearHints();
     if (currentStage !== 1) return;
 
-    if (keyboardLang !== targetLang) {
+    const neededLang = getCharLang(targetChar);
+
+    if ((neededLang === 'KO' || neededLang === 'EN') && keyboardLang !== neededLang) {
       const heBtn = document.getElementById('hangulEngBtn');
       if (heBtn) heBtn.classList.add('hint');
       return;
     }
 
-    if (targetLang === 'KO') {
+    if (neededLang === 'SYM') {
+      const isTopSym = shiftSymbols.includes(targetChar);
+      if (isTopSym) {
+        if (!isShiftOn) {
+          document.getElementById('shiftLeftBtn')?.classList.add('hint');
+        } else {
+          document.querySelector(`.key[data-shift="${targetChar}"]`)?.classList.add('hint');
+        }
+      } else {
+        document.querySelector(`.key[data-normal="${targetChar}"]`)?.classList.add('hint');
+      }
+      return;
+    }
+
+    if (neededLang === 'KO') {
       const isDouble = doubleConsonants.includes(targetChar);
       if (isDouble) {
         if (!isShiftOn) {
@@ -1121,12 +1254,14 @@
     }
   }
 
-  function handleKeyClick(clickedChar, btnEl) {
-    if (keyboardLang !== targetLang) {
+  function handleKeyClick(clickedChar, btnEl, isNumSymKey) {
+    const neededLang = getCharLang(targetChar);
+
+    if (!isNumSymKey && (neededLang === 'KO' || neededLang === 'EN') && keyboardLang !== neededLang) {
       btnEl.classList.remove('shake');
       void btnEl.offsetWidth;
       btnEl.classList.add('shake');
-      const neededName = targetLang === 'KO' ? '한글' : '영어';
+      const neededName = neededLang === 'KO' ? '한글' : '영어';
       guideTextEl.textContent = `지금 자판이 달라요! 스페이스바 오른쪽 [한/영] 키를 눌러 ${neededName}로 바꿔주세요!`;
       guideTextEl.style.color = '#D84315';
       return;
@@ -1164,9 +1299,9 @@
       void btnEl.offsetWidth;
       btnEl.classList.add('shake');
 
-      const needsShift = (targetLang === 'KO') && doubleConsonants.includes(targetChar) && !isShiftOn;
+      const needsShift = allShiftNeeded.includes(targetChar) && !isShiftOn;
       guideTextEl.textContent = needsShift
-        ? `쌍자음 '${targetChar}'을 누르려면 먼저 보라색 [Shift] 키를 눌러주세요!`
+        ? `'${targetChar}'을 누르려면 먼저 보라색 [Shift] 키를 눌러주세요!`
         : `앗, 방금 누른 건 '${clickedChar}'이에요! '${targetChar}'을 다시 찾아볼까요?`;
       guideTextEl.style.color = '#E65100';
     }
@@ -1181,7 +1316,7 @@
     if (currentStage === 0) return;
     const code = e.code;
     if (code === 'ShiftLeft' || code === 'ShiftRight') {
-      if (keyboardLang === 'KO' && !isShiftOn) {
+      if (!isShiftOn) {
         isShiftOn = true;
         updateKeyboardVisuals();
       }
@@ -1189,6 +1324,14 @@
     }
     if (code === 'HangulMode' || e.key === 'HangulMode') {
       toggleKeyboardLang();
+      return;
+    }
+    // 맨 윗줄 숫자·기호 물리 키 입력 연결
+    const numSymBtn = document.querySelector(`.key.num-sym-key[data-code="${code}"]`);
+    if (numSymBtn) {
+      numSymBtn.classList.add('pressed');
+      setTimeout(() => numSymBtn.classList.remove('pressed'), 120);
+      numSymBtn.click();
       return;
     }
     if (code.startsWith('Key')) {
